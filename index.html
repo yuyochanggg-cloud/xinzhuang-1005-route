@@ -126,7 +126,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     <p class="brand">良興股份有限公司</p>
   </header>
 
-  <p class="sub">這頁是到會議室和午餐的路線。會議室 29 人座；停車場入口在中環路，機車停 B1、汽車停 B2～B4。</p>
+  <p class="sub">這頁是到會議室和午餐的路線。會議室 29 人座。</p>
 
   <nav class="pick" aria-label="選擇你怎麼去">
     <p id="pick-hint">你怎麼去？點一下，只看你的路線</p>
@@ -138,12 +138,12 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     <a class="lunchlink" href="#lunch">午餐在哪？宏匯廣場 5 樓 ↓</a>
   </nav>
 
-  <section class="sec route" id="walk" data-for="walk">
+  <section class="sec route" id="walk" data-for="walk" hidden>
     <h2>走路</h2>
     <p class="hl"><strong>只要記得：</strong>從任何一個入口進去都可以，跟著<b>往南棟的標線</b>走，找到<b>南棟電梯</b>搭到 <b>10 樓</b>，再看下面紅色星星處。</p>
   </section>
 
-  <section class="sec" data-for="moto car">
+  <section class="sec route" id="park" data-for="moto car" hidden>
     <h2>騎車、開車：停車場入口在中環路</h2>
     <a class="nav" href="https://maps.app.goo.gl/cNSSJ5FiTLymRh2k6" target="_blank" rel="noopener">開 Google 地圖導航到停車場入口 ↗</a>
     <figure>
@@ -152,12 +152,12 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     </figure>
   </section>
 
-  <section class="sec route" id="moto" data-for="moto">
+  <section class="sec route" id="moto" data-for="moto" hidden>
     <h2>騎機車（停 B1）</h2>
     <p class="hl"><strong>只要記得：</strong>停好車後找<b>南棟電梯</b>，直接搭到 <b>10 樓</b>，再看下面紅色星星處。</p>
   </section>
 
-  <section class="sec route" id="car" data-for="car">
+  <section class="sec route" id="car" data-for="car" hidden>
     <h2>開汽車（停 B2～B4）</h2>
     <ol class="steps">
       <li class="step">
@@ -220,7 +220,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     <a class="nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A8%82%E5%A4%A9%E7%9A%87%E6%9C%9D%20%E5%AE%8F%E5%8C%AF%E5%BB%A3%E5%A0%B4" target="_blank" rel="noopener">開 Google 地圖導航到樂天皇朝（宏匯廣場店）↗</a>
   </section>
 
-  <section class="sec" data-for="moto car">
+  <section class="sec" data-for="moto car" hidden>
     <h2>回停車場</h2>
     <p data-for="moto"><b>機車：</b>搭南棟電梯回 B1。</p>
     <p data-for="car"><b>汽車：</b>搭南棟電梯回 B1，照原路反方向走回停車場的南棟電梯，再下到停車的樓層。路上也可以跟著黃色告示「地下一樓～四樓停車場方向」走。</p>
@@ -245,7 +245,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     });
     document.body.classList.add("picked");
     hint.textContent = "你選的是「" + names[mode] + "」，點其他按鈕可以切換";
-    if (scroll) document.getElementById(mode).scrollIntoView({ block: "start" });
+    if (scroll) document.getElementById(mode === "walk" ? "walk" : "park").scrollIntoView({ block: "start" });
   }
   btns.forEach(function (b) {
     b.addEventListener("click", function (e) {
