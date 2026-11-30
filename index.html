@@ -59,6 +59,7 @@ img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var
 .pick div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pick a{display:grid;place-items:center;min-height:52px;background:var(--plum);color:var(--bg);text-decoration:none;
   font-weight:700;font-size:17px;border-radius:12px}
+.pick .lunchlink{display:block;min-height:0;background:none;color:var(--plum);font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
 .pick a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .nav{background:var(--surface);color:var(--plum);border:2px solid var(--plum)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -96,6 +97,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
       <a href="#car">開汽車</a>
       <a href="#walk">走路</a>
     </div>
+    <a class="lunchlink" href="#lunch">午餐在哪？宏匯廣場 5 樓 ↓</a>
   </nav>
 
   <section class="sec route" id="walk">
@@ -172,6 +174,12 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
       <li><span class="tag">10F</span>洗手間、茶水間在樓層兩端，1005 這一側的盡頭就有一組。</li>
       <li><span class="tag">B1</span>有 7-11 和用餐區。</li>
     </ul>
+  </section>
+
+  <section class="sec route" id="lunch">
+    <h2>午餐：宏匯廣場 5 樓「樂天皇朝」</h2>
+    <p class="hl"><strong>怎麼去：</strong>到宏匯廣場後，搭<b>東側電梯</b>到 <b>5 樓</b>。樂天皇朝和樂蝦拉麵是同一個店面的左右兩邊，左邊是樂天皇朝。</p>
+    <a class="nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%8F%E5%8C%AF%E5%BB%A3%E5%A0%B4" target="_blank" rel="noopener">在 Google 地圖看宏匯廣場位置 ↗</a>
   </section>
 
   <section class="sec">
