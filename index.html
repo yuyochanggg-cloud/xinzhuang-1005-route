@@ -53,6 +53,15 @@ img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var
   background:var(--plum);color:var(--bg);font-size:15px;font-weight:700;transform:translateY(-2px)}
 .step.goal h2::before{content:"★";background:var(--red)}
 .route>h2{font-size:20px;color:var(--plum)}
+.route{scroll-margin-top:12px}
+.pick{display:flex;flex-direction:column;gap:8px}
+.pick p{font-weight:700;font-size:16px}
+.pick div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick a{display:grid;place-items:center;min-height:52px;background:var(--plum);color:var(--bg);text-decoration:none;
+  font-weight:700;font-size:17px;border-radius:12px}
+.pick a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nav{background:var(--surface);color:var(--plum);border:2px solid var(--plum)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .step p{color:var(--fg)}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pics figure{margin:0;min-width:0}
@@ -80,19 +89,35 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     </dl>
   </header>
 
-  <a class="nav" href="https://maps.app.goo.gl/cNSSJ5FiTLymRh2k6" target="_blank" rel="noopener">開 Google 地圖導航到停車場入口 ↗</a>
+  <nav class="pick" aria-label="選擇你怎麼去">
+    <p>你怎麼去？點一下跳到你的路線</p>
+    <div>
+      <a href="#moto">騎機車</a>
+      <a href="#car">開汽車</a>
+      <a href="#walk">走路</a>
+    </div>
+  </nav>
 
-  <figure style="margin:0">
-    <img src="img/parking.jpg" alt="中環路上的停車場入口，藍色 P 字招牌與柵欄" loading="lazy">
-    <figcaption>停車場入口（中環路），看到藍色 P 招牌就是這裡</figcaption>
-  </figure>
+  <section class="sec route" id="walk">
+    <h2>走路</h2>
+    <p class="hl"><strong>只要記得：</strong>從任何一個入口進去都可以，跟著<b>往南棟的標線</b>走，找到<b>南棟電梯</b>搭到 <b>10 樓</b>，再看下面紅色星星處。</p>
+  </section>
 
-  <section class="sec route">
+  <section class="sec">
+    <h2>騎車、開車：停車場入口在中環路</h2>
+    <a class="nav" href="https://maps.app.goo.gl/cNSSJ5FiTLymRh2k6" target="_blank" rel="noopener">開 Google 地圖導航到停車場入口 ↗</a>
+    <figure style="margin:0">
+      <img src="img/parking.jpg" alt="中環路上的停車場入口，藍色 P 字招牌與柵欄" loading="lazy">
+      <figcaption>停車場入口（中環路），看到藍色 P 招牌就是這裡</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec route" id="moto">
     <h2>騎機車（停 B1）</h2>
     <p class="hl"><strong>只要記得：</strong>停好車後找<b>南棟電梯</b>，直接搭到 <b>10 樓</b>，再看下面紅色星星處。</p>
   </section>
 
-  <section class="sec route">
+  <section class="sec route" id="car">
     <h2>開汽車（停 B2–B4）</h2>
     <ol class="steps">
       <li class="step">
