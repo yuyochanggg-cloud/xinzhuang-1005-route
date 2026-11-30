@@ -84,6 +84,12 @@ img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(
 .pick a:active,.nav:active{transform:scale(.98)}
 @media (hover:hover){.nav:hover{background:var(--blue-soft)}.pick div a:hover{background:#000;border-color:#000}.picked .pick div a:not(.on):hover{background:var(--surface)}.pick .lunchlink:hover{color:var(--magenta)}}
 figure{margin:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px 18px}
+.agenda{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.agenda th,.agenda td{text-align:left;vertical-align:top;padding:9px 0;border-bottom:1px solid var(--line)}
+.agenda th{font-weight:700;color:var(--ink);white-space:nowrap;padding-right:14px;width:1%}
+.agenda tr.lunch th{color:var(--magenta)}
+.agenda tr.lunch td{color:var(--ink);font-weight:500}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -120,7 +126,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     </svg>
     <h1><span class="yr">2027<small>年</small></span><span class="ev">展望會議</span></h1>
     <dl class="info">
-      <div><dt>活動時間</dt><dd>12/18<small>星期五</small></dd></div>
+      <div><dt>活動時間</dt><dd>12/18<small>星期五</small>　08:30 報到</dd></div>
       <div><dt>活動地點</dt><dd>新莊聯合辦公大樓<br>南棟 10 樓 會議室1005</dd></div>
     </dl>
     <p class="brand">良興股份有限公司</p>
@@ -135,7 +141,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
       <a href="#car" data-mode="car">開汽車</a>
       <a href="#walk" data-mode="walk">走路</a>
     </div>
-    <a class="lunchlink" href="#lunch">午餐在哪？宏匯廣場 5 樓 ↓</a>
+    <p class="jump"><a class="lunchlink" href="#agenda">當天流程 ↓</a><a class="lunchlink" href="#lunch">午餐在哪？宏匯廣場 5 樓 ↓</a></p>
   </nav>
 
   <section class="sec route" id="walk" data-for="walk" hidden>
@@ -214,8 +220,26 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     </ul>
   </section>
 
+  <section class="sec route" id="agenda">
+    <h2>當天流程（簡要版）</h2>
+    <table class="agenda">
+      <tbody>
+        <tr><th scope="row">08:30～09:00</th><td>集合＆報到（南棟 10 樓 1005）</td></tr>
+        <tr><th scope="row">09:00～09:30</th><td>會前準備</td></tr>
+        <tr><th scope="row">09:30～12:00</th><td>上午議程（11:15 休息 5 分鐘）</td></tr>
+        <tr class="lunch"><th scope="row">12:00～12:15</th><td>步行前往餐廳（約 15 分鐘）</td></tr>
+        <tr class="lunch"><th scope="row">12:15～14:00</th><td>午餐：樂天皇朝小籠包</td></tr>
+        <tr class="lunch"><th scope="row">14:00～14:15</th><td>步行返回會議室</td></tr>
+        <tr><th scope="row">14:15～14:30</th><td>會前準備</td></tr>
+        <tr><th scope="row">14:30～18:00</th><td>下午議程（16:30 休息 10 分鐘）</td></tr>
+        <tr><th scope="row">18:00～18:30</th><td>合照／賦歸（發餐盒）；外縣市同仁入住凱悅</td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <section class="sec route" id="lunch">
     <h2>午餐：宏匯廣場 5 樓「樂天皇朝」</h2>
+    <p><b>12:00</b> 從會議室步行出發，約 15 分鐘；<b>12:15～14:00</b> 用餐，<b>14:00</b> 步行返回。</p>
     <p class="hl"><strong>怎麼去：</strong>到宏匯廣場後，搭<b>東側電梯</b>到 <b>5 樓</b>。樂天皇朝和樂蝦拉麵是同一個店面的左右兩邊，左邊是樂天皇朝。</p>
     <a class="nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A8%82%E5%A4%A9%E7%9A%87%E6%9C%9D%20%E5%AE%8F%E5%8C%AF%E5%BB%A3%E5%A0%B4" target="_blank" rel="noopener">開 Google 地圖導航到樂天皇朝（宏匯廣場店）↗</a>
   </section>
