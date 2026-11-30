@@ -59,6 +59,7 @@ img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var
 .pick div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pick a{display:grid;place-items:center;min-height:52px;background:var(--plum);color:var(--bg);text-decoration:none;
   font-weight:700;font-size:17px;border-radius:12px}
+.picked .pick div a:not(.on){background:var(--surface);color:var(--plum);border:2px solid var(--plum)}
 .pick .lunchlink{display:block;min-height:0;background:none;color:var(--plum);font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
 .pick a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .nav{background:var(--surface);color:var(--plum);border:2px solid var(--plum)}
@@ -91,21 +92,21 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
   </header>
 
   <nav class="pick" aria-label="選擇你怎麼去">
-    <p>你怎麼去？點一下跳到你的路線</p>
+    <p id="pick-hint">你怎麼去？點一下，只看你的路線</p>
     <div>
-      <a href="#moto">騎機車</a>
-      <a href="#car">開汽車</a>
-      <a href="#walk">走路</a>
+      <a href="#moto" data-mode="moto">騎機車</a>
+      <a href="#car" data-mode="car">開汽車</a>
+      <a href="#walk" data-mode="walk">走路</a>
     </div>
     <a class="lunchlink" href="#lunch">午餐在哪？宏匯廣場 5 樓 ↓</a>
   </nav>
 
-  <section class="sec route" id="walk">
+  <section class="sec route" id="walk" data-for="walk">
     <h2>走路</h2>
     <p class="hl"><strong>只要記得：</strong>從任何一個入口進去都可以，跟著<b>往南棟的標線</b>走，找到<b>南棟電梯</b>搭到 <b>10 樓</b>，再看下面紅色星星處。</p>
   </section>
 
-  <section class="sec">
+  <section class="sec" data-for="moto car">
     <h2>騎車、開車：停車場入口在中環路</h2>
     <a class="nav" href="https://maps.app.goo.gl/cNSSJ5FiTLymRh2k6" target="_blank" rel="noopener">開 Google 地圖導航到停車場入口 ↗</a>
     <figure style="margin:0">
@@ -114,12 +115,12 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     </figure>
   </section>
 
-  <section class="sec route" id="moto">
+  <section class="sec route" id="moto" data-for="moto">
     <h2>騎機車（停 B1）</h2>
     <p class="hl"><strong>只要記得：</strong>停好車後找<b>南棟電梯</b>，直接搭到 <b>10 樓</b>，再看下面紅色星星處。</p>
   </section>
 
-  <section class="sec route" id="car">
+  <section class="sec route" id="car" data-for="car">
     <h2>開汽車（停 B2–B4）</h2>
     <ol class="steps">
       <li class="step">
@@ -182,12 +183,43 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     <a class="nav" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%8F%E5%8C%AF%E5%BB%A3%E5%A0%B4" target="_blank" rel="noopener">在 Google 地圖看宏匯廣場位置 ↗</a>
   </section>
 
-  <section class="sec">
+  <section class="sec" data-for="moto car">
     <h2>回停車場</h2>
-    <p><b>機車：</b>搭南棟電梯回 B1。</p>
-    <p><b>汽車：</b>搭南棟電梯回 B1，照原路反方向走回停車場的南棟電梯，再下到停車的樓層。路上也可以跟著黃色告示「地下一樓～四樓停車場方向」走。</p>
-    <figure style="margin:0"><img src="img/back.jpg" alt="黃色告示：地下一樓至四樓停車場方向，前方 30 公尺處右轉" loading="lazy"><figcaption>回停車場的黃色告示</figcaption></figure>
+    <p data-for="moto"><b>機車：</b>搭南棟電梯回 B1。</p>
+    <p data-for="car"><b>汽車：</b>搭南棟電梯回 B1，照原路反方向走回停車場的南棟電梯，再下到停車的樓層。路上也可以跟著黃色告示「地下一樓～四樓停車場方向」走。</p>
+    <figure style="margin:0" data-for="car"><img src="img/back.jpg" alt="黃色告示：地下一樓至四樓停車場方向，前方 30 公尺處右轉" loading="lazy"><figcaption>回停車場的黃色告示</figcaption></figure>
   </section>
 </main>
+
+<script>
+(function () {
+  var names = { moto: "騎機車", car: "開汽車", walk: "走路" };
+  var hint = document.getElementById("pick-hint");
+  var btns = document.querySelectorAll(".pick [data-mode]");
+  function apply(mode, scroll) {
+    if (!names[mode]) return;
+    document.querySelectorAll("[data-for]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-for").split(" ").indexOf(mode) < 0;
+    });
+    btns.forEach(function (b) {
+      var on = b.getAttribute("data-mode") === mode;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.body.classList.add("picked");
+    hint.textContent = "你選的是「" + names[mode] + "」，點其他按鈕可以切換";
+    if (scroll) document.getElementById(mode).scrollIntoView({ block: "start" });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      var m = b.getAttribute("data-mode");
+      try { history.replaceState(null, "", "#" + m); } catch (err) {}
+      apply(m, true);
+    });
+  });
+  apply(location.hash.slice(1), true);
+})();
+</script>
 </body>
 </html>
