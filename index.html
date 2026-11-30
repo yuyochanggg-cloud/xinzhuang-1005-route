@@ -7,13 +7,20 @@
 <style>body{margin:0}</style>
 <title>南棟1005會議室路線</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="12/18 2027年展望會議：新莊聯合辦公大樓南棟 10 樓 1005 會議室路線與午餐地點">
+<meta property="og:title" content="2027年展望會議｜南棟1005會議室路線">
+<meta property="og:description" content="點選騎機車、開汽車或走路，只看你的路線；附午餐地點。">
+<meta property="og:image" content="https://yuyochanggg-cloud.github.io/xinzhuang-1005-route/img/f10map.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-/* Layout: 對齊「2027年展望會議」海報：白底、炭黑粗黑體標題、桃紅色 [ 標籤 ]、藍粉漸層絲帶、良興藍。刻意單一淺色主題 */
+/* Layout: 對齊「2027年展望會議」海報：白底、炭黑粗黑體標題、桃紅色 [ 標籤 ]、藍粉漸層絲帶、良興藍。刻意單一淺色主題
+   用色規則：桃紅＝標籤／已選／終點；良興藍＝外部地圖與品牌名；其餘可點元素用炭黑。圓角統一 6px，步驟圓章為正圓 */
 :root{
   --bg:#ffffff; --surface:#f7f9fc; --fg:#2a2a2e; --muted:#6b6f78; --line:#e7e4ec;
-  --ink:#2a2a2e; --magenta:#d0347a; --magenta-soft:#fdeef4; --blue:#1d5aa8; --blue-soft:#ebf3fc;
+  --ink:#2a2a2e; --magenta:#b8286a; --magenta-soft:#fdeef4; --blue:#1d5aa8; --blue-soft:#ebf3fc;
   --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -27,13 +34,13 @@ p{margin:0}
 img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
 
 /* 海報式開頭 */
-.hero{position:relative;overflow:hidden;border-radius:4px;border:1px solid var(--line);padding:36px 24px 28px;
+.hero{position:relative;overflow:hidden;border-radius:6px;border:1px solid var(--line);padding:36px 24px 28px;
   background:
     radial-gradient(110% 55% at 105% 105%, rgba(110,165,230,.55), transparent 62%),
     radial-gradient(80% 45% at -5% 100%, rgba(240,160,200,.45), transparent 60%),
     radial-gradient(60% 40% at 60% 85%, rgba(200,185,240,.35), transparent 70%),
     linear-gradient(175deg,#ffffff 45%,#f3f7fd 75%,#fdf2f7);
-  display:flex;flex-direction:column;gap:22px;min-height:440px}
+  display:flex;flex-direction:column;gap:22px;min-height:360px}
 .hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:58%;pointer-events:none}
 .hero>*:not(svg){position:relative}
 .hero h1{display:flex;flex-direction:column;gap:2px;color:var(--ink);font-weight:900;letter-spacing:.04em}
@@ -58,10 +65,10 @@ img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(
 .split p{font-size:14.5px;color:var(--muted)}
 .steps{display:flex;flex-direction:column;gap:22px;list-style:none;margin:0;padding:0;counter-reset:s}
 .step{display:flex;flex-direction:column;gap:10px;counter-increment:s}
-.step h2{font-size:18.5px;display:flex;gap:10px;align-items:baseline;color:var(--ink)}
-.step h2::before{content:counter(s);flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
+.step :is(h2,h3){font-size:18.5px;display:flex;gap:10px;align-items:baseline;color:var(--ink)}
+.step :is(h2,h3)::before{content:counter(s);flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;
   background:var(--ink);color:#fff;font-size:15px;font-weight:700;transform:translateY(-2px)}
-.step.goal h2::before{content:"★";background:var(--magenta)}
+.step.goal :is(h2,h3)::before{content:"★";background:var(--magenta)}
 .route{scroll-margin-top:12px}
 
 /* 交通方式選擇 */
@@ -72,7 +79,11 @@ img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(
   font-weight:700;font-size:17px;border-radius:6px;border:2px solid var(--ink)}
 .picked .pick div a.on{background:var(--magenta);border-color:var(--magenta)}
 .picked .pick div a:not(.on){background:var(--bg);color:var(--ink)}
-.pick .lunchlink{color:var(--blue);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pick .lunchlink{color:var(--ink);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pick a,.nav{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .1s ease,background-color .15s ease,color .15s ease}
+.pick a:active,.nav:active{transform:scale(.98)}
+@media (hover:hover){.nav:hover{background:var(--blue-soft)}.pick div a:hover{background:#000;border-color:#000}.picked .pick div a:not(.on):hover{background:var(--surface)}.pick .lunchlink:hover{color:var(--magenta)}}
+figure{margin:0}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -83,10 +94,9 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
 .hl{background:var(--magenta-soft);border-radius:6px;padding:10px 14px;font-size:15px}
 .hl strong{color:var(--magenta)}
 .sec{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:12px}
-.sec>h2{font-size:18px;color:var(--magenta);letter-spacing:.06em}
-.sec>h2::before{content:"[ "}.sec>h2::after{content:" ]"}
+.sec>h2{font-size:19px;color:var(--ink);letter-spacing:.02em}
 .sec ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
-.tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:3px;padding:1px 8px;margin-right:4px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:1px 8px;margin-right:4px}
 @media (max-width:380px){.hero h1 .ev{font-size:44px}.split{grid-template-columns:1fr}}
 </style>
 </head>
@@ -101,11 +111,11 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
         </linearGradient>
       </defs>
       <g fill="none" stroke="url(#rb)" stroke-linecap="round">
-        <path d="M-20 200 C 90 120, 200 260, 420 110" stroke-width="22" opacity=".28"/>
-        <path d="M-20 225 C 110 150, 220 270, 420 140" stroke-width="10" opacity=".35"/>
-        <path d="M-20 175 C 80 110, 230 230, 420 80" stroke-width="2" opacity=".7"/>
-        <path d="M-20 240 C 120 180, 240 280, 420 170" stroke-width="2" opacity=".6"/>
-        <path d="M-20 160 C 100 90, 210 210, 420 60" stroke-width="1.2" opacity=".55"/>
+        <path d="M-20 200 C 90 120, 200 260, 420 110" stroke-width="22" vector-effect="non-scaling-stroke" opacity=".28"/>
+        <path d="M-20 225 C 110 150, 220 270, 420 140" stroke-width="10" vector-effect="non-scaling-stroke" opacity=".35"/>
+        <path d="M-20 175 C 80 110, 230 230, 420 80" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".7"/>
+        <path d="M-20 240 C 120 180, 240 280, 420 170" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".6"/>
+        <path d="M-20 160 C 100 90, 210 210, 420 60" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity=".55"/>
       </g>
     </svg>
     <h1><span class="yr">2027<small>年</small></span><span class="ev">展望會議</span></h1>
@@ -116,7 +126,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     <p class="brand">良興股份有限公司</p>
   </header>
 
-  <p class="sub">這頁是到會議室和午餐的路線。會議室 29 人座；停車場入口在中環路，機車停 B1、汽車停 B2–B4。</p>
+  <p class="sub">這頁是到會議室和午餐的路線。會議室 29 人座；停車場入口在中環路，機車停 B1、汽車停 B2～B4。</p>
 
   <nav class="pick" aria-label="選擇你怎麼去">
     <p id="pick-hint">你怎麼去？點一下，只看你的路線</p>
@@ -136,8 +146,8 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
   <section class="sec" data-for="moto car">
     <h2>騎車、開車：停車場入口在中環路</h2>
     <a class="nav" href="https://maps.app.goo.gl/cNSSJ5FiTLymRh2k6" target="_blank" rel="noopener">開 Google 地圖導航到停車場入口 ↗</a>
-    <figure style="margin:0">
-      <img src="img/parking.jpg" alt="中環路上的停車場入口，藍色 P 字招牌與柵欄" loading="lazy">
+    <figure>
+      <img src="img/parking.jpg" width="820" height="1092" alt="中環路上的停車場入口，藍色 P 字招牌與柵欄" loading="lazy">
       <figcaption>停車場入口（中環路），看到藍色 P 招牌就是這裡</figcaption>
     </figure>
   </section>
@@ -148,26 +158,26 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
   </section>
 
   <section class="sec route" id="car" data-for="car">
-    <h2>開汽車（停 B2–B4）</h2>
+    <h2>開汽車（停 B2～B4）</h2>
     <ol class="steps">
       <li class="step">
-        <h2>找南棟電梯，搭到 B1</h2>
+        <h3>找南棟電梯，搭到 B1</h3>
         <p>停好車後找<b>南棟</b>的電梯，先搭到 B1。</p>
       </li>
       <li class="step">
-        <h2>往美食街的門走</h2>
+        <h3>往美食街的門走</h3>
         <p>出電梯後，往美食街（7-11、用餐區）的門口走。</p>
-        <figure style="margin:0"><img src="img/shop.jpg" alt="B1 美食街門口，可見 7-11 與用餐區" loading="lazy"><figcaption>美食街門口</figcaption></figure>
+        <figure><img src="img/shop.jpg" width="820" height="1092" alt="B1 美食街門口，可見 7-11 與用餐區" loading="lazy"><figcaption>美食街門口</figcaption></figure>
       </li>
       <li class="step">
-        <h2>左轉進小通道</h2>
+        <h3>左轉進小通道</h3>
         <p>左轉走進小通道，認地上有黃黑框的消防鐵蓋、一側是粉紅色牆壁。</p>
-        <figure style="margin:0"><img src="img/alley.jpg" alt="B1 小通道，地上有黃黑框消防鐵蓋，一側是粉紅牆" loading="lazy"><figcaption>地上有黃黑框的就是這條</figcaption></figure>
+        <figure><img src="img/alley.jpg" width="820" height="1092" alt="B1 小通道，地上有黃黑框消防鐵蓋，一側是粉紅牆" loading="lazy"><figcaption>地上有黃黑框的就是這條</figcaption></figure>
       </li>
       <li class="step">
-        <h2>再左轉，到南棟電梯廳搭電梯</h2>
+        <h3>再左轉，到南棟電梯廳搭電梯</h3>
         <p>再左轉就是南棟 B1 電梯廳，搭電梯到 10 樓。</p>
-        <figure style="margin:0"><img src="img/lobby.jpg" alt="南棟 B1 電梯廳，玻璃門後的石材牆與紫色樓層看板" loading="lazy"><figcaption>南棟 B1 電梯廳</figcaption></figure>
+        <figure><img src="img/lobby.jpg" width="820" height="1092" alt="南棟 B1 電梯廳，玻璃門後的石材牆與紫色樓層看板" loading="lazy"><figcaption>南棟 B1 電梯廳</figcaption></figure>
       </li>
     </ol>
   </section>
@@ -179,19 +189,19 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
       <div><h3>低樓層電梯</h3><p>B1F～10F</p></div>
       <div><h3>高樓層電梯</h3><p>B1F、1F、10F～18F</p></div>
     </div>
-    <p class="note"><strong>節能停駛：</strong>B1 電梯口貼有公告，其中一台電梯在 09:30–11:30、14:00–16:30 暫停運作。按了沒反應就改搭旁邊那一台。</p>
-    <figure style="margin:0"><img src="img/elevator.jpg" alt="B1 電梯門與粉紅色節能停駛公告" loading="lazy"><figcaption>粉紅色公告貼在兩台電梯中間</figcaption></figure>
+    <p class="note"><strong>節能停駛：</strong>B1 電梯口貼有公告，其中一台電梯在 09:30～11:30、14:00～16:30 暫停運作。按了沒反應就改搭旁邊那一台。</p>
+    <figure><img src="img/elevator.jpg" width="820" height="1093" alt="B1 電梯門與粉紅色節能停駛公告" loading="lazy"><figcaption>粉紅色公告貼在兩台電梯中間</figcaption></figure>
   </section>
 
   <ol class="steps sec">
     <li class="step goal">
       <h2>到了 10 樓：往 AED 那一側走</h2>
       <p>走出電梯廳到走廊，往 AED（紅色心形標誌）的方向走。經過 1003、1004，<b>下一間就是 1005</b>。</p>
-      <figure style="margin:0"><img src="img/f10map.jpg" alt="南棟 10 樓平面圖，紅線從電梯廳往右走到 1005 會議室" loading="lazy"><figcaption>10 樓平面圖：紅線是路線，紅框是 1005</figcaption></figure>
+      <figure><img src="img/f10map.jpg" width="1000" height="751" alt="南棟 10 樓平面圖，紅線從電梯廳往右走到 1005 會議室" loading="lazy"><figcaption>10 樓平面圖：紅線是路線，紅框是 1005</figcaption></figure>
       <p class="hl"><strong>走錯邊也沒關係：</strong>如果走到 1011 門口，旁邊的紫色看板寫著「會議室 1001-1006 →」，照箭頭走就會到。</p>
       <div class="pics">
-        <figure><img src="img/f10sign.jpg" alt="10 樓電梯吊牌 18F 10F 1F B1F" loading="lazy"><figcaption>10 樓電梯吊牌</figcaption></figure>
-        <figure><img src="img/room1011.jpg" alt="1011 會議室門口與指向 1001-1006 的紫色看板" loading="lazy"><figcaption>1011 門口的看板</figcaption></figure>
+        <figure><img src="img/f10sign.jpg" width="820" height="1093" alt="10 樓電梯吊牌 18F 10F 1F B1F" loading="lazy"><figcaption>10 樓電梯吊牌</figcaption></figure>
+        <figure><img src="img/room1011.jpg" width="820" height="1093" alt="1011 會議室門口與指向 1001-1006 的紫色看板" loading="lazy"><figcaption>1011 門口的看板</figcaption></figure>
       </div>
     </li>
   </ol>
@@ -214,7 +224,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     <h2>回停車場</h2>
     <p data-for="moto"><b>機車：</b>搭南棟電梯回 B1。</p>
     <p data-for="car"><b>汽車：</b>搭南棟電梯回 B1，照原路反方向走回停車場的南棟電梯，再下到停車的樓層。路上也可以跟著黃色告示「地下一樓～四樓停車場方向」走。</p>
-    <figure style="margin:0" data-for="car"><img src="img/back.jpg" alt="黃色告示：地下一樓至四樓停車場方向，前方 30 公尺處右轉" loading="lazy"><figcaption>回停車場的黃色告示</figcaption></figure>
+    <figure data-for="car"><img src="img/back.jpg" width="820" height="1093" alt="黃色告示：地下一樓至四樓停車場方向，前方 30 公尺處右轉" loading="lazy"><figcaption>回停車場的黃色告示</figcaption></figure>
   </section>
 </main>
 
@@ -231,7 +241,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:4px}
     btns.forEach(function (b) {
       var on = b.getAttribute("data-mode") === mode;
       b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
     document.body.classList.add("picked");
     hint.textContent = "你選的是「" + names[mode] + "」，點其他按鈕可以切換";
